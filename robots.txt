@@ -1,5 +1,5 @@
 # https://pulseboard.today/robots.txt
-# PulseBoard — Philippine Intelligence Dashboard
+# Daybrief: Today in PH (formerly PulseBoard)
 
 User-agent: *
 Allow: /

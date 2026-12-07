@@ -1,889 +1,271 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-PH">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Primary SEO -->
-  <title>PulseBoard — Real-Time Philippine Intelligence Dashboard | Weather, Fuel, News, AI</title>
-  <meta name="description" content="Real-time Philippine dashboard: PAGASA weather, fuel prices, PHIVOLCS earthquakes, Manila toll fees, live TV, breaking news, and AI chat. Free for Filipinos. No ads, no trackers.">
-  <meta name="keywords" content="Philippine dashboard, PAGASA weather app, Philippines fuel prices, PHIVOLCS earthquake, NLEX SLEX toll, MMDA number coding, PSEi market, Philippine news app, live TV Philippines, Pulse AI">
-  <meta name="author" content="PulseBoard">
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-  <meta name="application-name" content="PulseBoard">
-  <meta name="color-scheme" content="dark">
-
-  <!-- Geo -->
-  <meta name="geo.region" content="PH">
-  <meta name="geo.placename" content="Manila, Philippines">
-
-  <!-- Canonical + hreflang -->
-  <link rel="canonical" href="https://pulseboard.today/">
-  <link rel="alternate" hreflang="en-ph" href="https://pulseboard.today/">
-  <link rel="alternate" hreflang="en" href="https://pulseboard.today/">
-  <link rel="alternate" hreflang="x-default" href="https://pulseboard.today/">
-
-  <!-- Favicons + Manifest -->
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-
-  <!-- Theme + PWA -->
-  <meta name="theme-color" content="#0A0A0A">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="PulseBoard">
-  <meta name="mobile-web-app-capable" content="yes">
-
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="PulseBoard">
-  <meta property="og:title" content="PulseBoard — Real-Time Philippine Intelligence Dashboard">
-  <meta property="og:description" content="PAGASA weather, fuel prices, PHIVOLCS earthquakes, toll fees, live TV, news, and AI chat — all in one Philippine dashboard. No drama. No bloat. Only what matters.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://pulseboard.today/">
-  <meta property="og:locale" content="en_PH">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://pulseboard.today/og-image.png">
-  <meta property="og:image:secure_url" content="https://pulseboard.today/og-image.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="PulseBoard — Real-time Philippine intelligence dashboard showing weather, fuel prices, news, and AI chat widgets.">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@pulseboardph">
-  <meta name="twitter:creator" content="@pulseboardph">
-  <meta name="twitter:title" content="PulseBoard — Real-Time Philippine Intelligence Dashboard">
-  <meta name="twitter:description" content="PAGASA weather, fuel prices, earthquakes, toll fees, news, live TV, and AI chat — all in one Philippine dashboard.">
-  <meta name="twitter:image" content="https://pulseboard.today/og-image.png">
-  <meta name="twitter:image:alt" content="PulseBoard — Real-time Philippine intelligence dashboard.">
-
-  <!-- Smart App Banner (iOS) + Google Play -->
-  <meta name="apple-itunes-app" content="app-id=6760928177">
-  <meta name="google-play-app" content="app-id=com.pulseboard.app">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
-
-  <!-- Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['General Sans', 'sans-serif'],
-          },
-          colors: {
-            void: '#0A0A0A',
-            surface: '#121212',
-            'surface-raised': '#1A1A1A',
-            brand: '#FF5236',
-            'brand-glow': 'rgba(255, 82, 54, 0.15)',
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-            'float-d1': 'float 7s ease-in-out infinite -2s',
-            'float-d2': 'float 8s ease-in-out infinite -4s',
-            'float-d3': 'float 6.5s ease-in-out infinite -1s',
-            'shimmer': 'shimmer 2s infinite linear',
-            'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-20px)' },
-            },
-            shimmer: {
-              '0%': { transform: 'translateX(-100%)' },
-              '100%': { transform: 'translateX(100%)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    body {
-      background-color: #0A0A0A;
-      color: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0A0A0A; }
-    ::-webkit-scrollbar-thumb { background: #1A1A1A; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #FF5236; }
-
-    .glass-panel {
-      background: rgba(18, 18, 18, 0.7);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-badge {
-      background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    :focus-visible {
-      outline: 2px solid #FF5236;
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    @keyframes fade-in-up {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-in-up {
-      animation: fade-in-up 0.8s ease-out both;
-    }
-
-    .fade-in-up-delay-1 { animation-delay: 0.15s; }
-    .fade-in-up-delay-2 { animation-delay: 0.3s; }
-    .fade-in-up-delay-3 { animation-delay: 0.45s; }
-
-    .preserve-3d { transform-style: preserve-3d; }
-
-    .widget-shadow {
-      box-shadow:
-        0 30px 60px -15px rgba(0, 0, 0, 0.9),
-        0 0 20px rgba(255, 255, 255, 0.02);
-      border: 2px solid #111;
-    }
-
-    .widget-card {
-      background: #000;
-    }
-
-    .widget-card img {
-      border-radius: 0;
-      transform: scale(1.03);
-    }
-  </style>
-
-  <!-- Structured Data: Organization -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "PulseBoard",
-    "url": "https://pulseboard.today/",
-    "logo": "https://pulseboard.today/icon-512.png",
-    "description": "PulseBoard is a real-time intelligence dashboard for the Philippines covering weather, fuel prices, earthquakes, toll fees, news, live TV, and AI chat.",
-    "email": "daniel@allelicmedia.com",
-    "areaServed": { "@type": "Country", "name": "Philippines" },
-    "sameAs": [
-      "https://instagram.com/pulseboardph",
-      "https://facebook.com/PulseBoardPH",
-      "https://apps.apple.com/app/pulseboard/id6760928177",
-      "https://play.google.com/store/apps/details?id=com.pulseboard.app"
-    ]
-  }
-  </script>
-
-  <!-- Structured Data: WebSite (with SearchAction) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "PulseBoard",
-    "alternateName": "PulseBoard PH",
-    "url": "https://pulseboard.today/",
-    "inLanguage": "en-PH",
-    "publisher": { "@type": "Organization", "name": "PulseBoard" }
-  }
-  </script>
-
-  <!-- Structured Data: MobileApplication -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "PulseBoard — Philippine Intelligence Dashboard",
-    "operatingSystem": "iOS 16.0+, Android 8.0+",
-    "applicationCategory": "NewsApplication",
-    "applicationSubCategory": "Weather, News, Lifestyle",
-    "description": "Real-time Philippine dashboard for weather, fuel prices, earthquakes, toll fees, live TV, breaking news, and AI chat.",
-    "downloadUrl": "https://apps.apple.com/app/pulseboard/id6760928177",
-    "installUrl": "https://play.google.com/store/apps/details?id=com.pulseboard.app",
-    "image": "https://pulseboard.today/og-image.png",
-    "screenshot": [
-      "https://pulseboard.today/weather.jpg",
-      "https://pulseboard.today/fuel-prices.jpg",
-      "https://pulseboard.today/earthquake.jpg",
-      "https://pulseboard.today/news.jpg",
-      "https://pulseboard.today/live-tv.jpg"
-    ],
-    "featureList": [
-      "PAGASA real-time weather and typhoon alerts",
-      "Philippine fuel price tracker (gas, diesel, LPG)",
-      "PHIVOLCS earthquake monitoring",
-      "NLEX / SLEX / Skyway toll fee calculator",
-      "MMDA number coding schedule",
-      "PSEi, forex, and crypto market radar",
-      "Live TV streams (PTV4, ANC, GMA News)",
-      "Breaking news from Rappler, Inquirer, Manila Bulletin",
-      "PH airport flight tracker",
-      "Daily essentials price index",
-      "Pulse AI chat for Philippine queries"
-    ],
-    "offers": [
-      {
-        "@type": "Offer",
-        "name": "PulseBoard Pro (Monthly)",
-        "price": "149.00",
-        "priceCurrency": "PHP",
-        "category": "Subscription"
-      },
-      {
-        "@type": "Offer",
-        "name": "PulseBoard Pro (Annual)",
-        "price": "999.00",
-        "priceCurrency": "PHP",
-        "category": "Subscription"
-      }
-    ],
-    "publisher": { "@type": "Organization", "name": "PulseBoard" }
-  }
-  </script>
-
-  <!-- Structured Data: FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is PulseBoard free to use?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. PulseBoard is free to download and free to use. Most widgets and features are fully unlocked on the free tier. PulseBoard Pro unlocks unlimited widgets, unlimited AI chat, and live TV for ₱149 per month or ₱999 per year."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What data does PulseBoard show?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "PulseBoard shows real-time PAGASA weather, Philippine fuel prices, PHIVOLCS earthquake activity, NLEX/SLEX toll fees, MMDA number coding, PSEi market data, Philippine airport flight tracking, live TV streams, breaking news, and an AI chat assistant — all curated specifically for the Philippines."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does PulseBoard have ads or trackers?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. PulseBoard is privacy-first with zero ads and zero third-party trackers. We monetize only through PulseBoard Pro subscriptions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Which platforms support PulseBoard?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "PulseBoard runs on iOS 16.0 and newer and on Android 8.0 and newer. Download from the App Store or Google Play."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How is PulseBoard different from a news app?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Traditional news apps push articles. PulseBoard is anti-social-media and anti-bloat — every widget answers a real question in two seconds, like 'Will it rain today?' or 'Are prices going up this week?' It's built for glanceable intelligence, not doomscrolling."
-        }
-      }
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybrief: Today in PH. Typhoon, quake and gas alerts</title>
+<meta name="description" content="Close the app. Daybrief tells you when something changes in the Philippines: typhoon signals, earthquakes, fuel prices and breaking news. Formerly PulseBoard.">
+<link rel="canonical" href="https://pulseboard.today/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daybrief: Today in PH">
+<meta property="og:image" content="https://pulseboard.today/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Daybrief: Today in PH. Typhoon, quake and gas alerts">
+<meta property="og:description" content="Close the app. Daybrief tells you when something changes in the Philippines: typhoon signals, earthquakes, fuel prices and breaking news. Formerly PulseBoard.">
+<meta property="og:url" content="https://pulseboard.today/">
+<meta name="apple-itunes-app" content="app-id=6760928177">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/GeneralSans-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="styles.css">
 </head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body class="selection:bg-brand selection:text-white">
-
-  <!-- ═══════════════════════════════════════════
-       NAVIGATION
-       ═══════════════════════════════════════════ -->
-  <nav class="fixed top-0 w-full z-40 glass-panel border-t-0 border-x-0 border-b border-white/5 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="/" aria-label="PulseBoard home" class="flex items-center gap-2.5">
-        <svg width="28" height="24" viewBox="0 0 540 468" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M257.938 401.29H257.419H257.362L257.394 401.348L257.938 401.29Z" fill="#FF5236"/>
-          <path d="M257.938 401.29L257.394 401.348L241.588 438.34L228.923 467.979H229.167H294.464H299.114H401.197L402.991 467.969C478.823 467.006 540 405.089 540 328.85C540 267.981 501.003 216.242 446.685 197.365L495.191 164.652L495.097 89.2216L417.183 87.2858L360.455 170.021C349.461 164.175 337.638 159.667 325.205 156.712L345.071 53.2716L306.985 18.1906L288.597 0L234.751 53.2716L254.673 157.009C241.465 160.267 228.957 165.282 217.417 171.791L159.699 88.2357H81.598V164.654L165.292 221.099C158.21 232.189 152.584 244.284 148.681 257.12L53.7139 239.181L0 295.19L53.7139 348.593L145.821 331.193C148.776 344.574 153.57 357.272 159.927 369.015L84.1618 420.112L84.1315 443.19L84.0956 443.221L84.1618 467.969L110.133 468L110.152 467.98L161.608 468L276.609 256.801H313.56H401.197C413.251 256.801 424.611 259.775 434.589 265.031C457.471 277.085 473.077 301.141 473.077 328.85C473.077 368.642 446.422 401.348 406.723 401.348H398.106H328.021L258.458 401.29H257.938Z" fill="#FF5236"/>
-        </svg>
-        <span class="font-display font-semibold text-xl tracking-tight">
-          <span class="text-brand">Pulse</span><span class="text-gray-300">Board</span>
-        </span>
-      </a>
-      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
-        <a href="#features" class="hover:text-white transition-colors">Features</a>
-        <a href="#widgets" class="hover:text-white transition-colors">Widgets</a>
-        <a href="#ai" class="hover:text-white transition-colors">Pulse AI</a>
-        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
-        <a href="changelog.html" class="hover:text-white transition-colors">Changelog</a>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="https://apps.apple.com/app/pulseboard/id6760928177" aria-label="Download PulseBoard on the App Store" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white transition-all bg-surface-raised border border-white/10 rounded-full hover:bg-white hover:text-black hover:border-transparent">
-          <i class="ph-fill ph-apple-logo text-lg" aria-hidden="true"></i>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.pulseboard.app" aria-label="Get PulseBoard on Google Play" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white transition-all bg-surface-raised border border-white/10 rounded-full hover:bg-white hover:text-black hover:border-transparent">
-          <i class="ph-fill ph-google-play-logo text-lg" aria-hidden="true"></i>
-        </a>
-      </div>
+<header class="on-hero">
+<div class="renamed"><div class="wrap">
+  <p><strong>PulseBoard is now Daybrief.</strong> Same app, same account, same Pro. <a href="#new-name">Why the new name?</a></p>
+</div></div>
+<div class="wrap bar">
+  <a class="brand" href="./" aria-label="Daybrief: Today in PH, home"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path class="mark" d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg><span>Daybrief</span></a>
+  <nav class="nav" aria-label="Main"><a href="#alerts">Alerts</a><a href="#control">Your controls</a><a href="#inside">In the app</a><a href="#pro">Pro</a><a href="#faq">Questions</a><a href="changelog.html">Changelog</a></nav>
+  <a class="chip" href="#get">Get the app</a>
+</div>
+<div class="wrap lock">
+  <div class="cols">
+    <div>
+      <p class="eyebrow">Daybrief: Today in PH</p>
+      <h1 class="t-display">Close the app. We'll tell you when something changes.</h1>
+      <p class="t-lead">Typhoon signals, earthquakes, gas prices and breaking news in the Philippines, sent to your lock screen. Fewer alerts, better timed. Walang drama.</p>
+      <div class="btns">
+  <a class="btn btn-primary" href="https://apps.apple.com/app/pulseboard/id6760928177">Download on the App Store</a>
+  <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.pulseboard.app">Get it on Google Play</a>
+</div>
+      <p class="meta">Free to download. For iPhone and Android.</p>
     </div>
-  </nav>
-
-
-  <!-- ═══════════════════════════════════════════
-       HERO
-       ═══════════════════════════════════════════ -->
-  <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex flex-col items-center">
-    <!-- Ambient glow -->
-    <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-radial from-brand-glow via-transparent to-transparent opacity-80 blur-3xl pointer-events-none" style="background: radial-gradient(circle, rgba(255,82,54,0.15) 0%, transparent 70%)"></div>
-
-    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-8 flex flex-col items-center text-center">
-
-      <!-- Live badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-badge mb-8 fade-in-up">
-        <span class="relative flex h-2 w-2">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-brand"></span>
-        </span>
-        <span class="text-xs font-medium tracking-wide text-gray-300 uppercase">Live &mdash; Philippines Intelligence</span>
-      </div>
-
-      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-semibold tracking-tighter leading-[1.05] mb-6 max-w-4xl text-balance fade-in-up fade-in-up-delay-1">
-        Everything you need.<br>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-gray-500">In one glance.</span>
-      </h1>
-
-      <p class="text-lg md:text-xl text-gray-400 font-sans max-w-2xl mb-10 leading-relaxed text-balance fade-in-up fade-in-up-delay-2">
-        Weather, fuel prices, earthquakes, news, live TV, toll fees, and AI-powered insights &mdash; all in one Philippine dashboard. No drama. No bloat. Only what matters.
-      </p>
-
-      <!-- CTA buttons -->
-      <div class="flex flex-col sm:flex-row items-center gap-4 mb-20 fade-in-up fade-in-up-delay-3">
-        <a href="https://apps.apple.com/app/pulseboard/id6760928177" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-brand text-white font-medium hover:bg-[#ff6b54] transition-all transform hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(255,82,54,0.5)]">
-          <i class="ph-fill ph-apple-logo text-2xl"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider opacity-80 leading-none mb-1">Download on the</div>
-            <div class="text-sm font-semibold leading-none">App Store</div>
-          </div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.pulseboard.app" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-brand text-white font-medium hover:bg-[#ff6b54] transition-all transform hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(255,82,54,0.5)]">
-          <i class="ph-fill ph-google-play-logo text-2xl"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider opacity-80 leading-none mb-1">Get it on</div>
-            <div class="text-sm font-semibold leading-none">Google Play</div>
-          </div>
-        </a>
-        <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-surface border border-white/5 text-white font-medium hover:bg-surface-raised transition-all">
-          Explore Features
-          <i class="ph ph-arrow-down text-gray-400"></i>
-        </a>
-      </div>
-
-      <!-- Widget Showcase — overlapping cascade -->
-      <div class="relative w-full max-w-6xl mx-auto mt-12 mb-4">
-        <!-- Center glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-brand/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-        <!-- Row 1: 3 main widgets -->
-        <div class="relative flex justify-center gap-4 md:gap-6 mb-4 md:mb-6">
-          <div class="w-[30%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float -rotate-2 hover:rotate-0 transition-transform duration-500">
-            <img src="weather.jpg" alt="PulseBoard PAGASA weather widget showing current Philippine conditions and forecast" width="686" height="640" decoding="async" fetchpriority="high" class="w-full h-auto block">
-          </div>
-          <div class="w-[30%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d1 z-10 scale-105 hover:scale-110 transition-transform duration-500">
-            <img src="fuel-prices.jpg" alt="PulseBoard Philippine fuel price widget with gas, diesel, and LPG rates" width="686" height="680" decoding="async" fetchpriority="high" class="w-full h-auto block">
-          </div>
-          <div class="w-[30%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d2 rotate-2 hover:rotate-0 transition-transform duration-500">
-            <img src="earthquake.jpg" alt="PulseBoard PHIVOLCS earthquake widget showing recent seismic activity near the Philippines" width="686" height="680" decoding="async" fetchpriority="high" class="w-full h-auto block">
-          </div>
-        </div>
-
-        <!-- Row 2: 4 widgets -->
-        <div class="relative flex justify-center gap-4 md:gap-6 mb-4 md:mb-6">
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d3 -rotate-1 hover:rotate-0 transition-transform duration-500">
-            <img src="news.jpg" alt="PulseBoard Philippine news widget with headlines from Rappler, Inquirer, and Manila Bulletin" width="686" height="880" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float rotate-1 hover:rotate-0 transition-transform duration-500">
-            <img src="live-tv.jpg" alt="PulseBoard live TV widget streaming PTV4, ANC, and GMA News Philippines" width="686" height="680" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d1 -rotate-1 hover:rotate-0 transition-transform duration-500">
-            <img src="alerts.jpg" alt="PulseBoard active alerts widget showing Philippine weather warnings and NDRRMC advisories" width="686" height="800" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d2 rotate-1 hover:rotate-0 transition-transform duration-500">
-            <img src="market-radar.jpg" alt="PulseBoard market radar widget tracking PSEi, forex, and crypto prices" width="686" height="840" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-        </div>
-
-        <!-- Row 3: 4 widgets, faded to create depth -->
-        <div class="relative flex justify-center gap-4 md:gap-6 opacity-70">
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float -rotate-1">
-            <img src="toll-fees.jpg" alt="PulseBoard toll fee widget with NLEX, SLEX, and Skyway rates" width="686" height="760" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d3 rotate-1">
-            <img src="number-coding.jpg" alt="PulseBoard MMDA number coding widget showing today's plate restrictions in Metro Manila" width="686" height="760" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d1 -rotate-1">
-            <img src="flight-tracker.jpg" alt="PulseBoard flight tracker widget with Philippine airport arrivals and departures" width="686" height="840" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-          <div class="w-[23%] rounded-2xl overflow-hidden bg-[#111] widget-shadow widget-card animate-float-d2 rotate-1">
-            <img src="daily-essentials.jpg" alt="PulseBoard daily essentials widget tracking rice, electricity, jeepney, and egg prices" width="686" height="620" loading="lazy" decoding="async" class="w-full h-auto block">
-          </div>
-        </div>
-
-        <!-- Bottom fade gradient -->
-        <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0A0A0A] to-transparent pointer-events-none"></div>
-      </div>
+    <div class="screen" role="group" aria-label="Examples of Daybrief notifications on a lock screen">
+      <div class="label"><p class="eyebrow">On your lock screen</p><span>Examples</span></div>
+      <article class="notif">
+  <div class="app"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg></div>
+  <div>
+    <div class="top"><h2>Gas up before Tue</h2><span class="when">now</span></div>
+    <p>Diesel +₱1.20, gasoline +₱0.80 starting Tue.</p>
+  </div>
+</article>
+      <article class="notif">
+  <div class="app"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg></div>
+  <div>
+    <div class="top"><h2>Signal 2 now up: Typhoon Ada</h2><span class="when">25m ago</span></div>
+    <p>Signal 2 in Metro Manila, Rizal and Bulacan. Secure loose items and expect commute delays.</p>
+  </div>
+</article>
+      <article class="notif">
+  <div class="app"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg></div>
+  <div>
+    <div class="top"><h2>Trains run later this week for the holiday rush</h2><span class="when">2h ago</span></div>
+    <p>Daybrief · Tap to read</p>
+  </div>
+</article>
     </div>
-  </section>
+  </div>
+</div>
+</header>
 
+<main id="main">
 
-  <!-- ═══════════════════════════════════════════
-       FEATURES BENTO GRID
-       ═══════════════════════════════════════════ -->
-  <section id="features" class="py-24 lg:py-32 relative bg-void border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
-        <div class="max-w-2xl">
-          <h2 class="font-display text-4xl lg:text-5xl font-semibold tracking-tight mb-4 text-balance">Built for clarity. Designed for speed.</h2>
-          <p class="text-gray-400 text-lg leading-relaxed">Stop compiling data from ten different apps. PulseBoard creates a unified intelligence layer built specifically for the Philippines.</p>
-        </div>
-        <div class="flex items-center gap-3 bg-surface-raised px-4 py-2 rounded-full border border-white/5 text-sm font-medium shrink-0">
-          <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
-          Real-time data
-        </div>
-      </div>
+<section class="section" id="alerts" aria-labelledby="alerts-h">
+<div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow red">The alerts</p>
+    <h2 class="t-header" id="alerts-h">Four kinds of alert. Each one says what changed and what to do.</h2>
+    <p class="t-lead">Notifications are the main thing Daybrief does. The app is where you set them up and look back.</p>
+  </div>
+  <div class="grid c4 kinds">
+    <article class="card">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.500 15.500a4 4 0 0 1-.400-7.980A5.200 5.200 0 0 1 17.200 8.700a3.500 3.500 0 0 1-.200 6.800H7.500zM9 18.500l-1 2M13 18.500l-1 2M17 18.500l-1 2"/></svg>
+  <p class="eyebrow">Typhoons</p>
+  <h3 class="t-title">New storms and signal changes</h3>
+  <p>So you know when a signal goes up where you are.</p>
+  <p class="t-caption source">From PAGASA bulletins</p>
+</article>
+    <article class="card">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.500 12h4l2.500-6.500 4.500 13 2.500-6.500h5.500"/></svg>
+  <p class="eyebrow">Earthquakes</p>
+  <h3 class="t-title">Quakes strong enough to matter</h3>
+  <p>In and near the Philippines, with how deep and how likely it was felt.</p>
+  <p class="t-caption source">From PHIVOLCS and USGS</p>
+</article>
+    <article class="card">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3c3.200 3.900 5.500 6.900 5.500 10.200a5.500 5.500 0 0 1-11 0C6.500 9.900 8.800 6.900 12 3z"/><path d="M9.500 13.500a2.500 2.500 0 0 0 2.500 2.500"/></svg>
+  <p class="eyebrow">Fuel prices</p>
+  <h3 class="t-title">Gas and diesel changes</h3>
+  <p>With the day they take effect, so you can gas up before or after.</p>
+  <p class="t-caption source">From the DOE and fuel price announcements</p>
+</article>
+    <article class="card">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="13" height="16" rx="1.500"/><path d="M17 9h3v9.500a1.500 1.500 0 0 1-3 0M7.500 8h6M7.500 12h6M7.500 16h3.500"/></svg>
+  <p class="eyebrow">Breaking news</p>
+  <h3 class="t-title">Major national stories only</h3>
+  <p>One line, and the story opens in the app when you tap it.</p>
+  <p class="t-caption source">From PH newsrooms</p>
+</article>
+  </div>
+  <p class="quiet">On a day when nothing changes, you hear nothing.</p>
 
-      <!-- Bento Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[280px]">
-
-        <!-- Card 1: Weather & Alerts (spans 2) -->
-        <div class="md:col-span-2 bg-[#121212] rounded-[2rem] border border-white/5 p-8 relative overflow-hidden group hover:bg-[#161616] transition-colors duration-500">
-          <div class="absolute right-8 bottom-8 w-[280px] rounded-2xl overflow-hidden border border-white/10 shadow-2xl opacity-60 group-hover:opacity-90 transition-opacity hidden md:block">
-            <img src="alerts.jpg" alt="PulseBoard active alerts widget — PAGASA, PHIVOLCS, and NDRRMC advisories" width="686" height="800" loading="lazy" decoding="async" class="w-full">
-          </div>
-          <div class="relative z-10 h-full flex flex-col justify-between max-w-sm">
-            <div class="w-12 h-12 rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-white mb-6">
-              <i class="ph ph-cloud-lightning text-xl"></i>
-            </div>
-            <div>
-              <h3 class="font-display text-2xl font-semibold mb-2">Weather & Alerts</h3>
-              <p class="text-gray-400 text-sm leading-relaxed">Real-time PAGASA weather, PHIVOLCS earthquake alerts, and NDRRMC advisories. Know before the news does.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 2: Fuel & Toll -->
-        <div class="md:col-span-1 bg-[#121212] rounded-[2rem] border border-white/5 p-8 relative overflow-hidden group">
-          <div class="absolute inset-0 bg-gradient-to-b from-brand/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          <div class="relative z-10 h-full flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-8">
-                <div class="w-12 h-12 rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-white">
-                  <i class="ph ph-gas-pump text-xl"></i>
-                </div>
-                <div class="px-2 py-1 bg-brand/10 text-brand text-[10px] font-bold uppercase rounded">Live prices</div>
-              </div>
-              <div class="rounded-xl overflow-hidden border border-white/10 shadow-lg mb-4">
-                <img src="fuel-prices.jpg" alt="PulseBoard fuel prices widget (gas, diesel, LPG)" width="686" height="680" loading="lazy" decoding="async" class="w-full">
-              </div>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-semibold mb-2">Fuel & Tolls</h3>
-              <p class="text-gray-400 text-sm">Live gas prices and NLEX/SLEX toll calculators.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 3: AI Intel -->
-        <div id="ai" class="md:col-span-1 bg-[#121212] rounded-[2rem] border border-white/5 p-8 relative overflow-hidden group">
-          <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 blur-2xl rounded-full"></div>
-          <div class="relative z-10 h-full flex flex-col justify-between">
-            <div class="space-y-3 mb-6">
-              <div class="flex gap-2">
-                <div class="w-6 h-6 rounded-full bg-surface"></div>
-                <div class="bg-surface border border-white/5 py-2 px-3 rounded-2xl rounded-tl-none text-xs text-gray-300 w-fit max-w-[85%]">Any coding suspensions in Manila today?</div>
-              </div>
-              <div class="flex gap-2 justify-end">
-                <div class="bg-brand/20 border border-brand/30 py-2 px-3 rounded-2xl rounded-tr-none text-xs text-white w-fit max-w-[85%]">No suspensions today. Standard number coding is in effect for plates ending in 1 & 2.</div>
-                <div class="w-6 h-6 rounded-full bg-brand flex items-center justify-center text-[10px]"><i class="ph-fill ph-sparkle"></i></div>
-              </div>
-            </div>
-            <div>
-              <h3 class="font-display text-xl font-semibold mb-2">Pulse AI</h3>
-              <p class="text-gray-400 text-sm">Ask anything about the Philippines. Powered by real-time data.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4: Live TV & News (spans 2) -->
-        <div class="md:col-span-2 bg-[#121212] rounded-[2rem] border border-white/5 p-8 relative overflow-hidden flex flex-col md:flex-row gap-8 items-center group">
-          <div class="relative w-full md:w-1/2 rounded-xl overflow-hidden border border-white/10 shadow-2xl z-10">
-            <img src="live-tv.jpg" alt="PulseBoard live TV widget streaming PH news channels" width="686" height="680" loading="lazy" decoding="async" class="w-full">
-            <div class="absolute top-3 left-3 flex items-center gap-1.5 px-2 py-1 bg-red-600 rounded text-[9px] font-bold uppercase tracking-wider text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-              Live
-            </div>
-          </div>
-          <div class="relative z-10 flex flex-col justify-center w-full md:w-1/2">
-            <div class="w-12 h-12 rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-white mb-6">
-              <i class="ph ph-monitor-play text-xl"></i>
-            </div>
-            <h3 class="font-display text-2xl font-semibold mb-2">Live TV & News</h3>
-            <p class="text-gray-400 text-sm leading-relaxed mb-4">Watch PTV4, ANC, GMA News, and more &mdash; directly in the app. Plus real-time headlines from Rappler, Inquirer, and Manila Bulletin.</p>
-            <div class="flex gap-2 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-surface border border-white/5 text-[11px] text-gray-500">PTV4</div>
-              <div class="px-3 py-1 rounded-lg bg-surface border border-white/5 text-[11px] text-gray-500">ANC</div>
-              <div class="px-3 py-1 rounded-lg bg-surface border border-white/5 text-[11px] text-gray-500">GMA News</div>
-              <div class="px-3 py-1 rounded-lg bg-surface border border-white/5 text-[11px] text-gray-500">Rappler</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+  <div class="split control" id="control">
+    <div class="pair">
+      <div class="stage"><img src="img/phone-notifications.webp" width="660" height="1347" loading="lazy" alt="Notification settings: switches for earthquake, weather, breaking news and fuel price alerts, and quiet hours from 10 PM to 7 AM."></div>
+      <div class="stage"><img src="img/phone-alerts.webp" width="660" height="1347" loading="lazy" alt="The Alerts tab: one urgent alert about Typhoon Ada, and earlier earthquake alerts, each with its source."></div>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════
-       WIDGET SHOWCASE
-       ═══════════════════════════════════════════ -->
-  <section id="widgets" class="py-24 lg:py-32 bg-black border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="text-center mb-16">
-        <h2 class="font-display text-4xl lg:text-5xl font-semibold tracking-tight mb-4">11 widgets. One dashboard.</h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">Every widget answers a question in 2 seconds or less. Customize what you see, hide what you don't.</p>
+    <div class="stack">
+      <div class="section-head" data-tight>
+        <p class="eyebrow red">Your controls</p>
+        <h2 class="t-header">You choose what comes, and when</h2>
       </div>
-
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="weather.jpg" alt="Weather widget preview — PAGASA current conditions and forecast" width="686" height="640" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-sun text-brand"></i>
-              <span class="font-display font-semibold text-sm">Weather</span>
-            </div>
-            <p class="text-xs text-gray-500">Current conditions & forecast</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="news.jpg" alt="Live news widget preview — headlines from top PH outlets" width="686" height="880" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-newspaper text-brand"></i>
-              <span class="font-display font-semibold text-sm">Live News</span>
-            </div>
-            <p class="text-xs text-gray-500">Headlines from top PH outlets</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="fuel-prices.jpg" alt="Fuel prices widget preview — gas, diesel, LPG across PH" width="686" height="680" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-gas-pump text-brand"></i>
-              <span class="font-display font-semibold text-sm">Fuel Prices</span>
-            </div>
-            <p class="text-xs text-gray-500">Gas, diesel, LPG prices</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="earthquake.jpg" alt="Earthquake widget preview — PHIVOLCS seismic activity near PH" width="686" height="680" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-activity text-brand"></i>
-              <span class="font-display font-semibold text-sm">Earthquakes</span>
-            </div>
-            <p class="text-xs text-gray-500">Seismic activity near PH</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="live-tv.jpg" alt="Live TV widget preview — PH news livestreams" width="686" height="680" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-monitor-play text-brand"></i>
-              <span class="font-display font-semibold text-sm">Live TV</span>
-            </div>
-            <p class="text-xs text-gray-500">PH news livestreams</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="alerts.jpg" alt="Active alerts widget preview — weather warnings and advisories" width="686" height="800" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-warning text-brand"></i>
-              <span class="font-display font-semibold text-sm">Active Alerts</span>
-            </div>
-            <p class="text-xs text-gray-500">Weather warnings & advisories</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="toll-fees.jpg" alt="Toll fees widget preview — NLEX, SLEX, Skyway rates" width="686" height="760" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-car text-brand"></i>
-              <span class="font-display font-semibold text-sm">Toll Fees</span>
-            </div>
-            <p class="text-xs text-gray-500">NLEX, SLEX, Skyway rates</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="market-radar.jpg" alt="Market radar widget preview — PSEi, forex, crypto" width="686" height="840" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-trend-up text-brand"></i>
-              <span class="font-display font-semibold text-sm">Market Radar</span>
-            </div>
-            <p class="text-xs text-gray-500">PSEi, forex, crypto</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="number-coding.jpg" alt="MMDA number coding widget preview — plate restrictions today" width="686" height="760" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-hash text-brand"></i>
-              <span class="font-display font-semibold text-sm">Number Coding</span>
-            </div>
-            <p class="text-xs text-gray-500">MMDA coding scheme</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="flight-tracker.jpg" alt="Flight tracker widget preview — PH airport arrivals and departures" width="686" height="840" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-airplane text-brand"></i>
-              <span class="font-display font-semibold text-sm">Flight Tracker</span>
-            </div>
-            <p class="text-xs text-gray-500">PH airport arrivals & departures</p>
-          </div>
-        </div>
-
-        <div class="group bg-[#111] rounded-2xl border border-white/5 overflow-hidden hover:border-brand/30 transition-colors">
-          <img src="daily-essentials.jpg" alt="Daily essentials widget preview — rice, electricity, jeepney, egg prices" width="686" height="620" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover bg-[#111]">
-          <div class="p-4">
-            <div class="flex items-center gap-2 mb-1">
-              <i class="ph ph-shopping-cart text-brand"></i>
-              <span class="font-display font-semibold text-sm">Daily Essentials</span>
-            </div>
-            <p class="text-xs text-gray-500">Rice, electricity, jeepney, eggs</p>
-          </div>
-        </div>
-
-        <!-- Pro card -->
-        <div class="bg-gradient-to-br from-brand/10 to-[#111] rounded-2xl border border-brand/20 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
-          <i class="ph-fill ph-lightning text-brand text-3xl mb-3"></i>
-          <span class="font-display font-semibold text-sm mb-1">PulseBoard Pro</span>
-          <p class="text-xs text-gray-400 mb-4">Unlimited widgets, AI chat, and live TV</p>
-          <a href="https://apps.apple.com/app/pulseboard/id6760928177" class="text-xs font-semibold text-brand hover:text-white transition-colors">Get Pro &rarr;</a>
-        </div>
-      </div>
+      <ul class="group">
+        <li class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7.500" width="18" height="9" rx="4.500"/><circle cx="16.500" cy="12" r="2"/></svg><div><h3>A switch for each kind</h3><p>Turn typhoons, earthquakes, fuel prices and breaking news on or off, any time.</p></div></li>
+        <li class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg><div><h3>Quiet hours</h3><p>Non-urgent alerts wait until your quiet hours end. Urgent ones still come through.</p></div></li>
+        <li class="row"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13.500l2.500-8h11l2.500 8v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5zM4 13.500h4.500l1 2h5l1-2H20"/></svg><div><h3>Every alert, kept in one place</h3><p>Missed one? It stays in the Alerts tab, with its source and time.</p></div></li>
+      </ul>
+      <p class="muted">With a free account, alerts reach you even when the app is closed.</p>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
+<section class="section" id="inside" aria-labelledby="inside-h">
+<div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow red">In the app</p>
+    <h2 class="t-header" id="inside-h">And when you do open it, the answer comes first</h2>
+    <p class="t-lead">Today in PH sits at the top: rain, coding, gas and prices. Below it, the boards you picked. Every board names its source.</p>
+  </div>
+  <div class="strip n5" tabindex="0" role="group" aria-label="Screens from the app">
+    <figure class="shot">
+  <div class="stage short"><img src="img/phone-home.webp" width="660" height="1347" loading="lazy" alt="The Daybrief home screen. A black Today in PH header says plates ending in 7 and 8 are coded today, with quick answers for weather, coding, gas, prices and Live TV, then Live TV channels."></div>
+  <figcaption><strong>Today in PH</strong><span>One line on what matters now.</span></figcaption>
+</figure>
+    <figure class="shot">
+  <div class="stage short"><img src="img/phone-typhoon.webp" width="660" height="1347" loading="lazy" alt="The Daybrief home screen during a typhoon. The header shows an alert: Signal No. 2 in Bicol, with what to do, from PAGASA."></div>
+  <figcaption><strong>Typhoon signals</strong><span>As they change, with what to do.</span></figcaption>
+</figure>
+    <figure class="shot">
+  <div class="stage short"><img src="img/phone-coding.webp" width="660" height="1347" loading="lazy" alt="The Number Coding board: coding now for plates ending 7 and 8, with the morning and evening window hours."></div>
+  <figcaption><strong>Number coding</strong><span>Your window hours for today.</span></figcaption>
+</figure>
+    <figure class="shot">
+  <div class="stage short"><img src="img/phone-fuel.webp" width="660" height="1347" loading="lazy" alt="The Fuel Prices board: gasoline is down 2 pesos 40 this week, with brands listed cheapest first."></div>
+  <figcaption><strong>Fuel prices</strong><span>Cheapest brand first.</span></figcaption>
+</figure>
+    <figure class="shot">
+  <div class="stage short"><img src="img/phone-weather.webp" width="660" height="1347" loading="lazy" alt="The Weather board: no rain today, 30 degrees, with the next hours and the next six days."></div>
+  <figcaption><strong>Weather</strong><span>Rain or not, at a glance.</span></figcaption>
+</figure>
+  </div>
+  <dl class="boards">
+    <div><dt>Weather</dt><dd>Rain or not, hourly and for the days ahead.</dd></div>
+    <div><dt>Typhoon signals</dt><dd>What is up, and where.</dd></div>
+    <div><dt>Number coding</dt><dd>Metro Manila, with window hours.</dd></div>
+    <div><dt>Fuel prices</dt><dd>By brand, with the week’s change.</dd></div>
+    <div><dt>Prices</dt><dd>Rice, eggs, electricity and jeepney fare.</dd></div>
+    <div><dt>Holidays</dt><dd>And the long weekends.</dd></div>
+    <div><dt>News</dt><dd>Headlines from PH newsrooms.</dd></div>
+    <div><dt>Live TV</dt><dd>PH news channels, live. Part of Pro.</dd></div>
+  </dl>
+  <p class="also">There are also boards for air quality, earthquakes, toll fees, commuter fares, flights, markets and emergency hotlines. Pick the ones you check and hide the rest.</p>
+</div>
+</section>
 
-  <!-- ═══════════════════════════════════════════
-       STATS
-       ═══════════════════════════════════════════ -->
-  <section class="py-24 lg:py-32 bg-void relative border-y border-white/5">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 md:divide-x divide-white/5">
-        <div class="flex flex-col md:px-8">
-          <span class="font-display text-5xl md:text-6xl font-semibold text-white tracking-tighter mb-2">11</span>
-          <span class="text-sm text-gray-500 font-medium uppercase tracking-widest">Live Widgets</span>
-        </div>
-        <div class="flex flex-col md:px-8">
-          <span class="font-display text-5xl md:text-6xl font-semibold text-white tracking-tighter mb-2">Zero</span>
-          <span class="text-sm text-gray-500 font-medium uppercase tracking-widest">Ads & Trackers</span>
-        </div>
-        <div class="flex flex-col md:px-8">
-          <span class="font-display text-5xl md:text-6xl font-semibold text-white tracking-tighter mb-2">17</span>
-          <span class="text-sm text-gray-500 font-medium uppercase tracking-widest">Regions Covered</span>
-        </div>
-        <div class="flex flex-col md:px-8">
-          <span class="font-display text-5xl md:text-6xl font-semibold text-white tracking-tighter mb-2">24<span class="text-brand">/</span>7</span>
-          <span class="text-sm text-gray-500 font-medium uppercase tracking-widest">Always On</span>
-        </div>
-      </div>
+<section class="section" id="pro" aria-labelledby="pro-h">
+<div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow red">Free and Pro</p>
+    <h2 class="t-header" id="pro-h">Free to use. Pro if you want more.</h2>
+  </div>
+  <div class="grid c2">
+    <div class="card plan">
+      <h3 class="t-title">Free</h3>
+      <p class="muted">The alerts and the everyday answers.</p>
+      <ul>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Alerts for typhoons, earthquakes, fuel prices and breaking news</span></li>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Up to 5 boards, in your order</span></li>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Headlines from PH newsrooms, with the sources you pick</span></li>
+      </ul>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════
-       FAQ
-       ═══════════════════════════════════════════ -->
-  <section id="faq" aria-labelledby="faq-title" class="py-24 lg:py-32 bg-black border-t border-white/5">
-    <div class="max-w-3xl mx-auto px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <h2 id="faq-title" class="font-display text-4xl lg:text-5xl font-semibold tracking-tight mb-4">Frequently asked</h2>
-        <p class="text-gray-400 text-lg">Short answers. No marketing fluff.</p>
-      </div>
-
-      <div class="space-y-3">
-        <details class="group rounded-2xl bg-[#111] border border-white/5 p-6 open:border-brand/30 transition-colors">
-          <summary class="font-display font-semibold text-lg cursor-pointer flex items-center justify-between list-none">
-            Is PulseBoard free to use?
-            <i class="ph ph-plus text-gray-500 group-open:rotate-45 transition-transform" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-400 leading-relaxed text-sm">Yes. PulseBoard is free to download and free to use. Most widgets and features are fully unlocked on the free tier. PulseBoard Pro unlocks unlimited widgets, unlimited AI chat, and live TV for ₱149 per month or ₱999 per year.</p>
-        </details>
-
-        <details class="group rounded-2xl bg-[#111] border border-white/5 p-6 open:border-brand/30 transition-colors">
-          <summary class="font-display font-semibold text-lg cursor-pointer flex items-center justify-between list-none">
-            What data does PulseBoard show?
-            <i class="ph ph-plus text-gray-500 group-open:rotate-45 transition-transform" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-400 leading-relaxed text-sm">Real-time PAGASA weather, Philippine fuel prices, PHIVOLCS earthquake activity, NLEX/SLEX toll fees, MMDA number coding, PSEi market data, Philippine airport flight tracking, live TV streams, breaking news, and an AI chat assistant — all curated specifically for the Philippines.</p>
-        </details>
-
-        <details class="group rounded-2xl bg-[#111] border border-white/5 p-6 open:border-brand/30 transition-colors">
-          <summary class="font-display font-semibold text-lg cursor-pointer flex items-center justify-between list-none">
-            Does PulseBoard have ads or trackers?
-            <i class="ph ph-plus text-gray-500 group-open:rotate-45 transition-transform" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-400 leading-relaxed text-sm">No. PulseBoard is privacy-first with zero ads and zero third-party trackers. We monetize only through PulseBoard Pro subscriptions.</p>
-        </details>
-
-        <details class="group rounded-2xl bg-[#111] border border-white/5 p-6 open:border-brand/30 transition-colors">
-          <summary class="font-display font-semibold text-lg cursor-pointer flex items-center justify-between list-none">
-            Which platforms support PulseBoard?
-            <i class="ph ph-plus text-gray-500 group-open:rotate-45 transition-transform" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-400 leading-relaxed text-sm">PulseBoard runs on iOS 16.0 and newer and on Android 8.0 and newer. Download from the App Store or Google Play.</p>
-        </details>
-
-        <details class="group rounded-2xl bg-[#111] border border-white/5 p-6 open:border-brand/30 transition-colors">
-          <summary class="font-display font-semibold text-lg cursor-pointer flex items-center justify-between list-none">
-            How is PulseBoard different from a news app?
-            <i class="ph ph-plus text-gray-500 group-open:rotate-45 transition-transform" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-4 text-gray-400 leading-relaxed text-sm">Traditional news apps push articles. PulseBoard is anti-social-media and anti-bloat — every widget answers a real question in two seconds, like "Will it rain today?" or "Are prices going up this week?" It's built for glanceable intelligence, not doomscrolling.</p>
-        </details>
-      </div>
+    <div class="card plan pro">
+      <h3 class="t-title">Daybrief Pro</h3>
+      <p class="muted">Everything in Free, plus:</p>
+      <ul>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Unlimited boards</span></li>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Live TV: PH news channels, live in the app</span></li>
+        <li><svg class="icon sm" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.500 8.500l3 3 6-7"/></svg><span>Air quality forecast, 4 days ahead, with health advice</span></li>
+      </ul>
+      <p class="t-caption source">Try Pro free for 7 days with a free account. No card needed. Back to Free after 7 days.</p>
     </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════
-       FINAL CTA
-       ═══════════════════════════════════════════ -->
-  <section class="relative py-32 overflow-hidden bg-void">
-    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-brand opacity-10 blur-[120px] rounded-full pointer-events-none"></div>
-
-    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-      <h2 class="font-display text-4xl md:text-6xl font-semibold tracking-tight mb-6 text-white text-balance">
-        Stop searching.<br>Start knowing.
-      </h2>
-      <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
-        Join thousands of Filipinos who upgraded to a noise-free, real-time daily dashboard.
-      </p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://apps.apple.com/app/pulseboard/id6760928177" class="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full bg-white text-black font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-          <i class="ph-fill ph-apple-logo text-2xl"></i>
-          <div class="text-left flex flex-col justify-center">
-            <span class="text-[10px] uppercase tracking-wide opacity-60 leading-none mb-1">Download on the</span>
-            <span class="text-base leading-none">App Store</span>
-          </div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.pulseboard.app" class="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full bg-white text-black font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(255,255,255,0.2)]">
-          <i class="ph-fill ph-google-play-logo text-2xl"></i>
-          <div class="text-left flex flex-col justify-center">
-            <span class="text-[10px] uppercase tracking-wide opacity-60 leading-none mb-1">Get it on</span>
-            <span class="text-base leading-none">Google Play</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="mt-8 flex items-center justify-center gap-4 text-xs text-gray-500 font-medium flex-wrap">
-        <div class="flex items-center gap-1"><i class="ph-fill ph-shield-check text-brand"></i> Privacy-first</div>
-        <div class="w-1 h-1 rounded-full bg-gray-700"></div>
-        <div>Free to download</div>
-        <div class="w-1 h-1 rounded-full bg-gray-700"></div>
-        <div>Requires iOS 16.0+</div>
-      </div>
+  </div>
+  <p class="also">Had PulseBoard Pro? It's Daybrief Pro now. There's nothing you need to do.</p>
+</div>
+</section>
+<section class="section" id="faq" aria-labelledby="faq-h">
+<div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow red">Questions</p>
+    <h2 class="t-header" id="faq-h">Short answers</h2>
+  </div>
+  <div class="group faq">
+<details id="new-name" open><summary>Why the new name?</summary><p>The app grew into one simple job: your day in the Philippines, in brief. Daybrief says that better. The look changed with it.</p></details>
+<details id="new-account" open><summary>Do I need a new account?</summary><p>No. It's the same app. Your account, boards, alerts, settings and Pro subscription are right where you left them. Update the app and carry on.</p></details>
+<details id="free"><summary>Is Daybrief free?</summary><p>Yes. It's free to download and use, with alerts, news and up to 5 boards.</p><p>Daybrief Pro adds unlimited boards, Live TV and a 4-day air quality forecast. You can try Pro free for 7 days with a free account. No card needed.</p></details>
+<details id="alerts-count"><summary>Will it send me a lot of notifications?</summary><p>No. There are four kinds: typhoons, earthquakes, fuel price changes and breaking news. You turn each one on or off.</p><p>Set quiet hours and non-urgent alerts wait until they end. Urgent ones still come through.</p></details>
+<details id="covers"><summary>What does Daybrief cover?</summary><p>Weather and rain, typhoon signals, earthquakes, number coding, fuel prices, the prices of basics like rice, eggs and electricity, holidays, news headlines and Live TV. There are also boards for air quality, toll fees, commuter fares, flights, markets and emergency hotlines.</p></details>
+<details id="sources"><summary>Where does the information come from?</summary><p>PAGASA for typhoon bulletins, OpenWeather for weather and air quality, PHIVOLCS and USGS for earthquakes, the DOE and fuel price announcements for fuel, and the Department of Agriculture and Meralco for prices. Every board names its source.</p><p>Daybrief is independent and not affiliated with any government agency.</p></details>
+<details id="news-app"><summary>How is it different from a news app?</summary><p>A news app gives you a feed to scroll. Daybrief answers the questions you'd ask anyway, like “Will it rain?” or “Is gas going up?”, and tells you when the answer changes. No feed, no comments.</p></details>
+<details id="ads"><summary>Does Daybrief have ads?</summary><p>No. There are no ads in the app. Daybrief is paid for by Pro subscriptions.</p></details>
+<details id="phones"><summary>Which phones does it work on?</summary><p>iPhones on iOS 16 or later, and Android phones on Android 8 or later.</p></details>
+</div>
+</div>
+</section>
+<section class="section" id="get" aria-labelledby="get-h">
+<div class="wrap">
+  <div class="closing">
+    <div>
+      <h2 class="t-header" id="get-h">Turn on the alerts you care about. Then close the app.</h2>
+      <p class="t-lead">Free on iPhone and Android. Already have PulseBoard? Update it and you're on Daybrief.</p>
     </div>
-  </section>
+    <div class="btns">
+  <a class="btn btn-primary" href="https://apps.apple.com/app/pulseboard/id6760928177">Download on the App Store</a>
+  <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.pulseboard.app">Get it on Google Play</a>
+</div>
+  </div>
+</div>
+</section>
 
-
-  <!-- ═══════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════ -->
-  <footer class="border-t border-white/5 bg-[#050505] pt-16 pb-8">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
-        <div>
-          <div class="flex items-center gap-2.5 mb-4">
-            <svg width="24" height="21" viewBox="0 0 540 468" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M257.938 401.29H257.419H257.362L257.394 401.348L257.938 401.29Z" fill="#FF5236"/>
-              <path d="M257.938 401.29L257.394 401.348L241.588 438.34L228.923 467.979H229.167H294.464H299.114H401.197L402.991 467.969C478.823 467.006 540 405.089 540 328.85C540 267.981 501.003 216.242 446.685 197.365L495.191 164.652L495.097 89.2216L417.183 87.2858L360.455 170.021C349.461 164.175 337.638 159.667 325.205 156.712L345.071 53.2716L306.985 18.1906L288.597 0L234.751 53.2716L254.673 157.009C241.465 160.267 228.957 165.282 217.417 171.791L159.699 88.2357H81.598V164.654L165.292 221.099C158.21 232.189 152.584 244.284 148.681 257.12L53.7139 239.181L0 295.19L53.7139 348.593L145.821 331.193C148.776 344.574 153.57 357.272 159.927 369.015L84.1618 420.112L84.1315 443.19L84.0956 443.221L84.1618 467.969L110.133 468L110.152 467.98L161.608 468L276.609 256.801H313.56H401.197C413.251 256.801 424.611 259.775 434.589 265.031C457.471 277.085 473.077 301.141 473.077 328.85C473.077 368.642 446.422 401.348 406.723 401.348H398.106H328.021L258.458 401.29H257.938Z" fill="#FF5236"/>
-            </svg>
-            <span class="font-display font-semibold text-lg tracking-tight">
-              <span class="text-brand">Pulse</span><span class="text-gray-300">Board</span>
-            </span>
-          </div>
-          <p class="text-sm text-gray-500 max-w-xs">The real-time intelligence dashboard for the modern Filipino.</p>
-        </div>
-
-        <div class="flex gap-16">
-          <div class="flex flex-col gap-3">
-            <span class="text-white font-semibold text-sm mb-1">Product</span>
-            <a href="#features" class="text-sm text-gray-500 hover:text-brand transition-colors">Features</a>
-            <a href="#widgets" class="text-sm text-gray-500 hover:text-brand transition-colors">Widgets</a>
-            <a href="#ai" class="text-sm text-gray-500 hover:text-brand transition-colors">Pulse AI</a>
-            <a href="#faq" class="text-sm text-gray-500 hover:text-brand transition-colors">FAQ</a>
-            <a href="changelog.html" class="text-sm text-gray-500 hover:text-brand transition-colors">Changelog</a>
-          </div>
-          <div class="flex flex-col gap-3">
-            <span class="text-white font-semibold text-sm mb-1">Legal</span>
-            <a href="https://dnyeldev.github.io/pulseboard-legal/privacy-policy.html" class="text-sm text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
-            <a href="https://dnyeldev.github.io/pulseboard-legal/terms-of-service.html" class="text-sm text-gray-500 hover:text-white transition-colors">Terms of Service</a>
-          </div>
-          <div class="flex flex-col gap-3">
-            <span class="text-white font-semibold text-sm mb-1">Connect</span>
-            <a href="https://instagram.com/pulseboardph" class="text-sm text-gray-500 hover:text-white transition-colors">Instagram</a>
-            <a href="https://facebook.com/PulseBoardPH" class="text-sm text-gray-500 hover:text-white transition-colors">Facebook</a>
-            <a href="mailto:daniel@allelicmedia.com" class="text-sm text-gray-500 hover:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 text-xs text-gray-600">
-        <p>&copy; 2026 PulseBoard. Manila, Philippines.</p>
-        <div class="flex gap-4 mt-4 md:mt-0">
-          <a href="https://instagram.com/pulseboardph" class="hover:text-white transition-colors"><i class="ph-fill ph-instagram-logo text-lg"></i></a>
-          <a href="https://facebook.com/PulseBoardPH" class="hover:text-white transition-colors"><i class="ph-fill ph-facebook-logo text-lg"></i></a>
-        </div>
-      </div>
+</main>
+<footer class="footer">
+<div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="./" aria-label="Daybrief: Today in PH, home"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path class="mark" d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg><span>Daybrief</span></a>
+      <p class="eyebrow">Today in PH</p>
     </div>
-  </footer>
-
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="changelog.html">Changelog</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/privacy-policy.html">Privacy policy</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/terms-of-service.html">Terms of service</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/delete-account.html">Delete your account</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="fine t-caption">
+    <p>Daybrief was called PulseBoard until December 2026. Same app, same account.</p>
+    <p>Daybrief is independent and not affiliated with any government agency.</p>
+    <p>&copy; 2026 Daybrief by Allelic Media. Made in the Philippines.</p>
+  </div>
+</div>
+</footer>
 </body>
 </html>
