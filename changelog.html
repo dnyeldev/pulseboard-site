@@ -1,1286 +1,261 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-PH">
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PulseBoard - Changelog</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=General+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #000000;
-  --surface: #0A0A0A;
-  --surface-2: #111111;
-  --border: #1C1C1E;
-  --border-subtle: rgba(255,255,255,0.06);
-  --text-primary: #FFFFFF;
-  --text-secondary: #8E8E93;
-  --text-muted: #48484A;
-  --red: #FF5236;
-  --red-dim: rgba(255,82,54,0.1);
-  --red-glow: rgba(255,82,54,0.04);
-  --blue: #0A84FF;
-  --blue-dim: rgba(10,132,255,0.1);
-  --green: #34C759;
-  --green-dim: rgba(50,215,75,0.1);
-  --amber: #FF9F0A;
-  --amber-dim: rgba(255,159,10,0.1);
-  --purple: #BF5AF2;
-  --purple-dim: rgba(191,90,242,0.1);
-  --gray: #636366;
-  --gray-dim: rgba(142,142,147,0.08);
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body {
-  background: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  line-height: 1.6;
-}
-
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2C2C2E; border-radius: 3px; }
-
-/* Nav */
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 0.5px solid var(--border);
-  padding: 0 32px;
-  height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text-primary);
-}
-
-.nav-brand img { height: 24px; width: auto; }
-.nav-brand span { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
-
-.nav-links {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-}
-
-.nav-links a {
-  font-size: 13px;
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.nav-links a:hover { color: var(--text-primary); }
-.nav-links a.active { color: var(--red); }
-
-/* Hero */
-.hero {
-  padding: 140px 32px 60px;
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.hero-label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--red);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hero-label::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--red);
-  display: inline-block;
-  animation: pulse-dot 2s ease infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.hero h1 {
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: -1.5px;
-  line-height: 1.05;
-  margin-bottom: 12px;
-}
-
-.hero p {
-  font-size: 17px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  max-width: 480px;
-}
-
-/* Version selector */
-.version-nav {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 32px 40px;
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.version-pill {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 20px;
-  border: 0.5px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s;
-  text-decoration: none;
-}
-
-.version-pill:hover { border-color: var(--text-secondary); color: var(--text-primary); }
-.version-pill.active { background: var(--red); border-color: var(--red); color: #fff; }
-
-/* Patch container */
-.patch {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 32px 120px;
-}
-
-/* Patch header */
-.patch-header {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 8px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.patch-version {
-  font-family: var(--font-mono);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-}
-
-.patch-date {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.patch-codename {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-bottom: 40px;
-  padding-top: 8px;
-}
-
-/* Category sections */
-.category {
-  margin-bottom: 40px;
-}
-
-.category-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.category-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-}
-
-.category-icon.red { background: var(--red-dim); color: var(--red); }
-.category-icon.blue { background: var(--blue-dim); color: var(--blue); }
-.category-icon.green { background: var(--green-dim); color: var(--green); }
-.category-icon.amber { background: var(--amber-dim); color: var(--amber); }
-.category-icon.purple { background: var(--purple-dim); color: var(--purple); }
-.category-icon.gray { background: var(--gray-dim); color: var(--gray); }
-
-.category-title {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.category-title.red { color: var(--red); }
-.category-title.blue { color: var(--blue); }
-.category-title.green { color: var(--green); }
-.category-title.amber { color: var(--amber); }
-.category-title.purple { color: var(--purple); }
-.category-title.gray { color: var(--gray); }
-
-/* Change items */
-.changes {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.change {
-  display: flex;
-  gap: 14px;
-  padding: 10px 0;
-  border-bottom: 0.5px solid var(--border-subtle);
-  align-items: baseline;
-}
-
-.change:last-child { border-bottom: none; }
-
-.change-tag {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
-  min-width: 48px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.tag-new { background: var(--green-dim); color: var(--green); }
-.tag-fix { background: var(--blue-dim); color: var(--blue); }
-.tag-change { background: var(--amber-dim); color: var(--amber); }
-.tag-remove { background: rgba(255,69,58,0.1); color: #FF453A; }
-.tag-perf { background: var(--purple-dim); color: var(--purple); }
-.tag-security { background: var(--red-dim); color: var(--red); }
-
-.change-text {
-  font-size: 14px;
-  color: var(--text-primary);
-  line-height: 1.5;
-}
-
-.change-text code {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  background: rgba(255,255,255,0.06);
-  padding: 2px 6px;
-  border-radius: 4px;
-  color: var(--amber);
-}
-
-.change-text .dim { color: var(--text-secondary); }
-
-/* Stats bar */
-.stats-bar {
-  display: flex;
-  gap: 24px;
-  padding: 16px 0;
-  margin-bottom: 32px;
-  border-bottom: 0.5px solid var(--border-subtle);
-}
-
-.stat {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.stat-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
-
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.stat-value {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-/* Footer */
-.footer {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 32px 60px;
-  text-align: center;
-}
-
-.footer-line {
-  height: 0.5px;
-  background: var(--border);
-  margin-bottom: 24px;
-}
-
-.footer p {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.footer a {
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-
-.footer a:hover { color: var(--red); }
-
-/* Mobile */
-@media (max-width: 600px) {
-  .nav { padding: 0 16px; }
-  .hero { padding: 120px 16px 40px; }
-  .hero h1 { font-size: 36px; }
-  .version-nav { padding: 0 16px 32px; }
-  .patch { padding: 0 16px 80px; }
-  .footer { padding: 0 16px 40px; }
-  .stats-bar { flex-wrap: wrap; gap: 12px; }
-  .patch-header { flex-direction: column; gap: 4px; }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog. Daybrief: Today in PH</title>
+<meta name="description" content="What changed in each version of Daybrief, the app that used to be called PulseBoard.">
+<link rel="canonical" href="https://pulseboard.today/changelog.html">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Daybrief: Today in PH">
+<meta property="og:image" content="https://pulseboard.today/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Changelog. Daybrief: Today in PH">
+<meta property="og:description" content="What changed in each version of Daybrief, the app that used to be called PulseBoard.">
+<meta property="og:url" content="https://pulseboard.today/changelog.html">
+<meta name="apple-itunes-app" content="app-id=6760928177">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/GeneralSans-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="changelog.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Nav -->
-<nav class="nav">
-  <a href="https://pulseboard.today" class="nav-brand">
-    <img src="logo.svg" alt="PulseBoard">
-    <span>PulseBoard</span>
-  </a>
-  <div class="nav-links">
-    <a href="https://pulseboard.today">Home</a>
-    <a href="#" class="active">Changelog</a>
-    <a href="https://apps.apple.com/app/pulseboard/id6760928177">Download</a>
-  </div>
-</nav>
-
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-label">Changelog</div>
-  <h1>What we shipped.</h1>
-  <p>Every update, every fix, every improvement. The nerdy details behind PulseBoard.</p>
-</section>
-
-<!-- Version nav -->
-<div class="version-nav">
-  <a href="#v138" class="version-pill active">v1.3.8</a>
-  <a href="#v131" class="version-pill">v1.3.1</a>
-  <a href="#v130" class="version-pill">v1.3.0</a>
-  <a href="#v120" class="version-pill">v1.2.0</a>
-  <a href="#v112" class="version-pill">v1.1.2</a>
-  <a href="#v110" class="version-pill">v1.1.0</a>
-  <a href="#v103" class="version-pill">v1.0.3</a>
-  <a href="#v102" class="version-pill">v1.0.2</a>
-  <a href="#v101" class="version-pill">v1.0.1</a>
-  <a href="#v100" class="version-pill">v1.0.0</a>
+<header>
+<div class="wrap bar">
+  <a class="brand" href="./" aria-label="Daybrief: Today in PH, home"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path class="mark" d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg><span>Daybrief</span></a>
+  <nav class="nav" aria-label="Main"><a href="./">Home</a><a href="changelog.html" aria-current=page>Changelog</a></nav>
+  <a class="chip" href="./#get">Get the app</a>
 </div>
+</header>
 
-<!-- v1.3.8 -->
-<section class="patch" id="v138">
-  <div class="patch-header">
-    <span class="patch-version">v1.3.8</span>
-    <span class="patch-date">May 25, 2026</span>
+<main id="main">
+<div class="wrap">
+  <div class="page-head">
+    <p class="eyebrow red">Changelog</p>
+    <h1 class="t-header">What changed, version by version</h1>
+    <p class="t-lead">The newest is first. Versions before 2.0.0 shipped under the old name, PulseBoard.</p>
   </div>
-  <p class="patch-codename">Fresh fuel prices, better live news, and faster starts.</p>
+  <nav class="versions" aria-label="Versions"><a class="current" href="#v2-0-0">2.0.0</a><a href="#v1-3-8">1.3.8</a><a href="#v1-3-1">1.3.1</a><a href="#v1-3-0">1.3.0</a><a href="#v1-2-0">1.2.0</a><a href="#v1-1-2">1.1.2</a><a href="#v1-1-0">1.1.0</a><a href="#v1-0-3">1.0.3</a><a href="#v1-0-2">1.0.2</a><a href="#v1-0-1">1.0.1</a><a href="#v1-0-0">1.0.0</a></nav>
 
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">0</span>
-      <span class="stat-label">new</span>
+  <section class="release major" id="v2-0-0" aria-labelledby="v2-0-0-h">
+    <header>
+      <p class="eyebrow red"><span>Version 2.0.0</span> · <span>December 2026</span> · <span>Daybrief</span></p>
+      <h2 class="t-header" id="v2-0-0-h">PulseBoard is now Daybrief</h2>
+    </header>
+    <div class="body">
+      <p class="t-lead lede">Same app, same account. Your boards, alerts, settings and Pro subscription are right where you left them. There's nothing you need to do.</p>
+      <p class="lede"><strong>Why the new name?</strong> The app grew into one simple job: your day in the Philippines, in brief. Daybrief says that better. The look changed with it.</p>
+      <div class="group">
+        <h3 class="eyebrow">New in 2.0</h3>
+        <ul>
+<li class="change"><span class="tag">New</span><p>A calmer, easier-to-read design.</p></li>
+<li class="change"><span class="tag">New</span><p>Today in PH at the top of Home: rain, coding, gas and prices, answered first.</p></li>
+<li class="change"><span class="tag">Better</span><p>Boards with something worth a look today move to the top. The rest fold into one quiet list.</p></li>
+<li class="change"><span class="tag">Better</span><p>Clearer typhoon, earthquake and fuel alerts that say what changed and what to do.</p></li>
+<li class="change"><span class="tag">Better</span><p>Every board names its source.</p></li>
+        </ul>
+      </div>
+      <p class="muted lede">If something looks off, tell us in Profile, then About Daybrief, then Send Feedback.</p>
     </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">5</span>
-      <span class="stat-label">improvements</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">6</span>
-      <span class="stat-label">fixes</span>
-    </div>
-  </div>
+  </section>
 
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon amber">&#9672;</div>
-      <span class="category-title amber">Improvement</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-perf">Perf</span>
-        <span class="change-text">PulseBoard now gets you to the app faster on launch, especially from a cold start.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Better</span>
-        <span class="change-text">Live information refreshes more consistently in the background.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Better</span>
-        <span class="change-text">The update log now lives in More, so it no longer interrupts you when you open the app.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Safer</span>
-        <span class="change-text">In-app article and live video loading now use tighter link safety checks.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Better</span>
-        <span class="change-text">Pulse AI is temporarily hidden while we tune the experience.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Fixes</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Breaking news notifications now open the story inside PulseBoard when you tap them.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">GMA Integrated News is more reliable in the Live TV widget.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Fuel prices refresh more reliably, including the latest weekly gasoline and diesel changes.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Fuel price alerts now ignore stale source articles, so old price changes are not shown as new.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Earthquake alerts now focus on fresher, more relevant events.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Number Coding now shows only nearby upcoming suspensions and refreshes them from the holiday calendar.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-3-8" aria-labelledby="v1-3-8-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.3.8</span> · <span>May 25, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-3-8-h">Fresh fuel prices, better live news and faster starts</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">Better</span><p>PulseBoard now gets you to the app faster on launch, especially from a cold start.</p></li>
+<li class="change"><span class="tag">Better</span><p>Live information refreshes more consistently in the background.</p></li>
+<li class="change"><span class="tag">Better</span><p>The update log now lives in More, so it no longer interrupts you when you open the app.</p></li>
+<li class="change"><span class="tag">Better</span><p>In-app article and live video loading now use tighter link safety checks.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Breaking news notifications now open the story inside PulseBoard when you tap them.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>GMA Integrated News is more reliable in the Live TV widget.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Fuel prices refresh more reliably, including the latest weekly gasoline and diesel changes.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Fuel price alerts now ignore stale source articles, so old price changes are not shown as new.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Earthquake alerts now focus on fresher, more relevant events.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Number Coding now shows only nearby upcoming suspensions and refreshes them from the holiday calendar.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.3.1 -->
-<section class="patch" id="v131">
-  <div class="patch-header">
-    <span class="patch-version">v1.3.1</span>
-    <span class="patch-date">April 18, 2026</span>
-  </div>
-  <p class="patch-codename">Hotfix: password reset email + iOS sign-in link.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">0</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">0</span>
-      <span class="stat-label">improvements</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">2</span>
-      <span class="stat-label">fixes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Fixes</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Password reset emails were delivering a tap-to-reset link instead of the new 6-digit code. The app had already moved to code-based reset in 1.3.0, but the email template was still the old link version &mdash; so tapping the button went nowhere useful. Template swapped out server-side; no app update required for this half, but shipping it in 1.3.1 locks the paired behaviour together.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Magic link sign-in on iOS failed with &ldquo;Safari cannot open the page because the address is invalid.&rdquo; The <code>pulseboard://</code> URL scheme was not registered in the iOS binary because an explicit <code>CFBundleURLTypes</code> entry for Google Sign-In was clobbering Expo&rsquo;s default auto-registration. Both schemes now ship together in the Info.plist.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-3-1" aria-labelledby="v1-3-1-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.3.1</span> · <span>April 18, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-3-1-h">Hotfix: password reset email and iOS sign-in link</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">Fixed</span><p>Password reset emails were sending a tap-to-reset link instead of the new 6-digit code. The email now matches the app.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Magic link sign-in on iOS failed with “Safari cannot open the page because the address is invalid.” The link now opens the app.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.3.0 -->
-<section class="patch" id="v130">
-  <div class="patch-header">
-    <span class="patch-version">v1.3.0</span>
-    <span class="patch-date">April 18, 2026</span>
-  </div>
-  <p class="patch-codename">Sharper, more personal, more reliable.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">5</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">5</span>
-      <span class="stat-label">improvements</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">5</span>
-      <span class="stat-label">fixes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9673;</div>
-      <span class="category-title green">New</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Sign in with Apple, now on Android. Same one-tap flow across iPhone and Android via web OAuth handoff.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Password reset by 6-digit code instead of a link &mdash; works in every mail app, no more broken Safari handoffs.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Smarter home greetings that adapt to weather, time of day, payday, and Philippine holidays.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Password changed security email so you always know when your credentials move.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Per-category Android notification channels for weather alerts, breaking news, and fuel prices &mdash; tune each one in system settings.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon amber">&#9672;</div>
-      <span class="category-title amber">Improvements</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Refreshed Pro hero card on the More screen with a premium gradient and tighter value prop.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Unified design system across every transactional email &mdash; confirmation, reset, magic link, change email, invite, reauth.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Pulse AI paywall now fires only when you hit your daily free limit, not on tab entry.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Polished onboarding flow: softer first-screen visuals, cleaner widget grid, tightened CTA spacing.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">iOS-style &ldquo;worm&rdquo; progress indicator on onboarding that stretches between dots instead of snapping.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Fixes</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Password reset email links no longer break on Android (&ldquo;Null&rdquo;) or iOS (&ldquo;Safari can&rsquo;t reach this site&rdquo;).</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Weather emoji on the home greeting no longer renders as a tofu square on iOS.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Delete account errors now surface real messages instead of being swallowed silently.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Onboarding progress pill now animates smoothly between steps instead of snapping.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Version metadata synced across build tooling so debug output reports the truth.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-3-0" aria-labelledby="v1-3-0-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.3.0</span> · <span>April 18, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-3-0-h">Sharper, more personal, more reliable</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Sign in with Apple, now on Android. The same one-tap flow on iPhone and Android.</p></li>
+<li class="change"><span class="tag">New</span><p>Password reset by 6-digit code instead of a link. It works in every mail app.</p></li>
+<li class="change"><span class="tag">New</span><p>Home greetings that adapt to weather, time of day, payday and Philippine holidays.</p></li>
+<li class="change"><span class="tag">New</span><p>A security email when your password changes, so you always know.</p></li>
+<li class="change"><span class="tag">New</span><p>Separate Android notification channels for weather alerts, breaking news and fuel prices. Tune each one in system settings.</p></li>
+<li class="change"><span class="tag">Better</span><p>Refreshed Pro card on the More screen.</p></li>
+<li class="change"><span class="tag">Better</span><p>One design across every email: confirmation, reset, magic link, change email, invite and reauth.</p></li>
+<li class="change"><span class="tag">Better</span><p>Polished onboarding: softer first-screen visuals, a cleaner widget grid and tighter spacing.</p></li>
+<li class="change"><span class="tag">Better</span><p>A progress indicator on onboarding that stretches between dots instead of snapping.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Password reset email links no longer break on Android or iOS.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The weather symbol on the home greeting no longer shows as an empty square on iOS.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Delete account errors now show a real message instead of failing silently.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The onboarding progress pill now animates smoothly between steps.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Version numbers now match across build tools.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.2.0 -->
-<section class="patch" id="v120">
-  <div class="patch-header">
-    <span class="patch-version">v1.2.0</span>
-    <span class="patch-date">April 14, 2026</span>
-  </div>
-  <p class="patch-codename">Tap to dive deeper. Built for bad connections.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">4</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">5</span>
-      <span class="stat-label">improvements</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">4</span>
-      <span class="stat-label">fixes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9673;</div>
-      <span class="category-title green">New</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Weather detail page — tap the weather widget for hourly forecast, 7-day outlook, sunrise/sunset, and full conditions.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Fuel Prices detail page — full brand ranking with colored initials, week trend chart, and AI summary.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Toll fees search — type your destination and see NLEX, SLEX, and Skyway rates instantly.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Smart offline mode — every widget keeps working on bad connections with clear staleness indicators.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon amber">&#9672;</div>
-      <span class="category-title amber">Improvements</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Live TV detection rewritten with dual-key failover — no more false "offline" when YouTube quota is tight.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">News widget now filters out non-news videos for cleaner livestream results.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Search performance — results appear instantly with debounced input and cached queries.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Commuter Fares widget now uses brand red to match the PulseBoard design system.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Fuel brand rows now show colored initial badges so you can spot your brand at a glance.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Fixes</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">SearchResultCard no longer crashes on fast typing (function hoisting bug).</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Guest users can now complete in-app purchases without being forced to sign in first.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">New widgets (holidays, hotlines, fares) no longer auto-enable past the 5-widget free limit.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Live TV widget no longer stops after the first channel when one lookup fails.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-2-0" aria-labelledby="v1-2-0-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.2.0</span> · <span>April 14, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-2-0-h">Tap to dive deeper. Built for bad connections</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Weather detail page: tap the weather widget for the hourly forecast, 7-day outlook, sunrise and sunset.</p></li>
+<li class="change"><span class="tag">New</span><p>Fuel Prices detail page: every brand ranked, with a week trend chart.</p></li>
+<li class="change"><span class="tag">New</span><p>Toll fees search: type your destination and see NLEX, SLEX and Skyway rates.</p></li>
+<li class="change"><span class="tag">New</span><p>Offline mode: every widget keeps working on a bad connection and says how old its data is.</p></li>
+<li class="change"><span class="tag">Better</span><p>Live TV detection rewritten, so channels no longer show as offline by mistake.</p></li>
+<li class="change"><span class="tag">Better</span><p>The News widget now filters out non-news videos.</p></li>
+<li class="change"><span class="tag">Better</span><p>Search results appear faster.</p></li>
+<li class="change"><span class="tag">Better</span><p>Commuter Fares now uses brand red to match the rest of the app.</p></li>
+<li class="change"><span class="tag">Better</span><p>Fuel brand rows now show initial badges so you can spot your brand.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Search no longer crashes on fast typing.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Guests can now buy Pro without being made to sign in first.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>New widgets (holidays, hotlines, fares) no longer turn on past the 5-widget free limit.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Live TV no longer stops after the first channel when one lookup fails.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.1.2 -->
-<section class="patch" id="v112">
-  <div class="patch-header">
-    <span class="patch-version">v1.1.2</span>
-    <span class="patch-date">April 11, 2026</span>
-  </div>
-  <p class="patch-codename">Three new widgets, friction-free upgrades, and a long list of polish.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">new widgets</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">7</span>
-      <span class="stat-label">improvements</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">7</span>
-      <span class="stat-label">fixes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9673;</div>
-      <span class="category-title green">New widgets</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Holidays Calendar — every PH holiday from Proclamation 1006, filterable by type, with countdowns and long-weekend tags.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Emergency Hotlines — 57 hotlines across 8 regions, location-aware, one-tap call, with a 911 hero banner front and center.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Commuter Fares — March 2026 LTFRB rates for jeepney, bus, MRT, and LRT, with 50% discount badges and fare change indicators.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon amber">&#9672;</div>
-      <span class="category-title amber">Improvements</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Subscribe to Pro without an account. Upgrade as a guest and sign in later to sync.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Redesigned Pro page with side-by-side pricing cards and a clearer upgrade flow.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Pulse AI now answers weather questions using your actual location.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Smarter alert categorization — fewer false Flood and Fire tags on unrelated stories.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Character count appears at 400+ characters in the AI chat input.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Rate the App now uses the native iOS in-app review dialog.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Platform-aware disclosure copy across legal and onboarding screens.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Fixes</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Weather widget now uses your real GPS location instead of defaulting to Manila.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">AI chat input no longer gets cut off by the bottom navigation bar.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Subscription badge no longer flickers between "Free" and "Trial" on load.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">App icon no longer crops on Samsung devices.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Removed the brief flash of the old logo on launch.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Fuel chart now renders correctly on Android.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Removed the test crash reporting button from settings.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-1-2" aria-labelledby="v1-1-2-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.1.2</span> · <span>April 11, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-1-2-h">Three new widgets and a long list of polish</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Holidays Calendar: every PH holiday from Proclamation 1006, filterable by type, with countdowns and long-weekend tags.</p></li>
+<li class="change"><span class="tag">New</span><p>Emergency Hotlines: 57 hotlines across 8 regions, location-aware, one-tap call, with 911 at the top.</p></li>
+<li class="change"><span class="tag">New</span><p>Commuter Fares: March 2026 LTFRB rates for jeepney, bus, MRT and LRT, with discount badges and fare changes.</p></li>
+<li class="change"><span class="tag">Better</span><p>Subscribe to Pro without an account. Upgrade as a guest and sign in later to sync.</p></li>
+<li class="change"><span class="tag">Better</span><p>Redesigned Pro page with side-by-side pricing cards and a clearer upgrade flow.</p></li>
+<li class="change"><span class="tag">Better</span><p>Better alert sorting: fewer wrong Flood and Fire tags on unrelated stories.</p></li>
+<li class="change"><span class="tag">Better</span><p>Rate the App now uses the iOS in-app review dialog.</p></li>
+<li class="change"><span class="tag">Better</span><p>Clearer disclosure text on legal and onboarding screens, for each platform.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Weather now uses your real location instead of defaulting to Manila.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The subscription badge no longer flickers between Free and Trial on load.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The app icon no longer crops on Samsung devices.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Removed the brief flash of the old logo on launch.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The fuel chart now draws correctly on Android.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Removed the test crash reporting button from settings.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.1.0 -->
-<section class="patch" id="v110">
-  <div class="patch-header">
-    <span class="patch-version">v1.1.0</span>
-    <span class="patch-date">April 8, 2026</span>
-  </div>
-  <p class="patch-codename">Smarter AI, better alerts, polished everything.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">7</span>
-      <span class="stat-label">fixes</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">changes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon red">&#9672;</div>
-      <span class="category-title red">Pulse AI</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Pulse AI now answers weather questions using your location data.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Character count indicator appears at 400+ characters in AI chat input.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Chat input no longer gets cut off by bottom navigation bar.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9673;</div>
-      <span class="category-title green">UI / UX</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Redesigned Pro subscription page with side-by-side pricing cards.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Trial opt-in screen shown after account creation. No more silent trials.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Subscription badge no longer flickers between "Free" and "Trial" on load.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Rate the App now uses native in-app review dialog on iOS.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Removed test crash reporting button from settings.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9638;</div>
-      <span class="category-title blue">Widgets</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Weather widget now uses your actual GPS location instead of defaulting to Manila.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Improved alert categorization. No more false Flood or Fire tags on unrelated articles.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-1-0" aria-labelledby="v1-1-0-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.1.0</span> · <span>April 8, 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-1-0-h">Better alerts, polished everything</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Redesigned Pro subscription page with side-by-side pricing cards.</p></li>
+<li class="change"><span class="tag">Better</span><p>A trial opt-in screen after account creation. No more silent trials.</p></li>
+<li class="change"><span class="tag">Better</span><p>Removed the test crash reporting button from settings.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The subscription badge no longer flickers between Free and Trial on load.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Rate the App now uses the in-app review dialog on iOS.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Weather now uses your actual location instead of defaulting to Manila.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Better alert sorting. No more wrong Flood or Fire tags on unrelated articles.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.0.3 -->
-<section class="patch" id="v103">
-  <div class="patch-header">
-    <span class="patch-version">v1.0.3</span>
-    <span class="patch-date">March 2026</span>
-  </div>
-  <p class="patch-codename">Stability and polish before the big one.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">fixes</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">2</span>
-      <span class="stat-label">changes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9672;</div>
-      <span class="category-title blue">Widgets</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Dark mode white flash on launch eliminated.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Widget card styling unified across all widgets.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Fuel prices overhauled with per-brand pricing and sparkline data.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9672;</div>
-      <span class="category-title green">Live TV</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Inline video playback directly in the widget.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">6 channels: GMA, ABS-CBN, PTV, DZBB, DZMM, DZRH.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Automated live stream detection refreshes every 5 minutes.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon gray">&#9679;</div>
-      <span class="category-title gray">Infrastructure</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Email delivery migrated to Resend. 6-digit OTP verification working.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Email confirmation flow stabilized.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-0-3" aria-labelledby="v1-0-3-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.0.3</span> · <span>March 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-0-3-h">Stability and polish</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Live TV: video plays right in the widget.</p></li>
+<li class="change"><span class="tag">New</span><p>Live TV: 6 channels. GMA, ABS-CBN, PTV, DZBB, DZMM and DZRH.</p></li>
+<li class="change"><span class="tag">New</span><p>Live TV: live streams are detected automatically every 5 minutes.</p></li>
+<li class="change"><span class="tag">Better</span><p>Fuel prices overhauled with per-brand pricing and trend lines.</p></li>
+<li class="change"><span class="tag">Better</span><p>Email delivery moved to a new provider. 6-digit code verification is working.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The white flash on launch is gone.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Widget cards now look the same across all widgets.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Email confirmation is stable.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.0.2 -->
-<section class="patch" id="v102">
-  <div class="patch-header">
-    <span class="patch-version">v1.0.2</span>
-    <span class="patch-date">March 2026</span>
-  </div>
-  <p class="patch-codename">Getting store-ready.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">new</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">2</span>
-      <span class="stat-label">fixes</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">1</span>
-      <span class="stat-label">change</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9672;</div>
-      <span class="category-title green">UI/UX</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Guest mode. Explore the app before signing up.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Delete account page for App Store compliance.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Map widget removed permanently. Replaced with Coming Soon placeholder.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon gray">&#9679;</div>
-      <span class="category-title gray">Infrastructure</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Privacy Policy and Terms of Service pages published.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Push notification certificates configured for iOS.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">App Store submission completed and approved.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-0-2" aria-labelledby="v1-0-2-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.0.2</span> · <span>March 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-0-2-h">Getting store-ready</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>Guest mode. Explore the app before signing up.</p></li>
+<li class="change"><span class="tag">New</span><p>A delete account page.</p></li>
+<li class="change"><span class="tag">New</span><p>Privacy Policy and Terms of Service pages published.</p></li>
+<li class="change"><span class="tag">Better</span><p>Push notifications set up for iOS.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>The Map widget was removed.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>App Store submission completed and approved.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.0.1 -->
-<section class="patch" id="v101">
-  <div class="patch-header">
-    <span class="patch-version">v1.0.1</span>
-    <span class="patch-date">February 2026</span>
-  </div>
-  <p class="patch-codename">First fixes.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--blue);"></div>
-      <span class="stat-value">3</span>
-      <span class="stat-label">fixes</span>
-    </div>
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--amber);"></div>
-      <span class="stat-value">2</span>
-      <span class="stat-label">changes</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon blue">&#9672;</div>
-      <span class="category-title blue">Widgets</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Weather widget tap-to-expand layout issues resolved.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Alert card borders and spacing inconsistencies fixed.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-fix">Fix</span>
-        <span class="change-text">Guest banner display issues on home screen.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9672;</div>
-      <span class="category-title green">UI/UX</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">Top nav simplified to logo only. Removed hamburger and action icons.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-change">Change</span>
-        <span class="change-text">All settings moved to More tab for cleaner navigation.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-0-1" aria-labelledby="v1-0-1-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.0.1</span> · <span>February 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-0-1-h">First fixes</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">Better</span><p>The top bar now shows only the logo.</p></li>
+<li class="change"><span class="tag">Better</span><p>All settings moved to the More tab.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Weather widget tap-to-expand layout fixed.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Alert card borders and spacing made consistent.</p></li>
+<li class="change"><span class="tag">Fixed</span><p>Guest banner display fixed on the home screen.</p></li>
+  </ul></div>
 </section>
-
-<!-- v1.0.0 -->
-<section class="patch" id="v100" style="padding-bottom: 80px;">
-  <div class="patch-header">
-    <span class="patch-version">v1.0.0</span>
-    <span class="patch-date">February 2026</span>
-  </div>
-  <p class="patch-codename">Day one.</p>
-
-  <div class="stats-bar">
-    <div class="stat">
-      <div class="stat-dot" style="background: var(--green);"></div>
-      <span class="stat-value">8</span>
-      <span class="stat-label">new</span>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon red">&#9672;</div>
-      <span class="category-title red">Core</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">PulseBoard launched. Real-time Philippine intelligence dashboard.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">8 widgets: Weather, Alerts, Fuel Prices, Live News, Number Coding, Market Radar, Earthquake, Flight Tracker.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Pulse AI chat. Ask anything about Philippine data.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon green">&#9672;</div>
-      <span class="category-title green">UI/UX</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Dark-only design. Samsung Now Brief-style glanceability.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Skeleton loading states and pull-to-refresh on all widgets.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Widget Manager to toggle widgets on and off.</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="category">
-    <div class="category-header">
-      <div class="category-icon gray">&#9679;</div>
-      <span class="category-title gray">Auth</span>
-    </div>
-    <div class="changes">
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Email + OTP authentication. Apple Sign-In and Google Sign-In.</span>
-      </div>
-      <div class="change">
-        <span class="change-tag tag-new">New</span>
-        <span class="change-text">Guest mode for exploring without an account.</span>
-      </div>
-    </div>
-  </div>
+<section class="release" id="v1-0-0" aria-labelledby="v1-0-0-h">
+  <header>
+    <p class="eyebrow"><span>Version 1.0.0</span> · <span>February 2026</span> · <span>PulseBoard</span></p>
+    <h2 class="t-title" id="v1-0-0-h">Day one</h2>
+  </header>
+  <div class="body"><ul class="group">
+<li class="change"><span class="tag">New</span><p>PulseBoard launched.</p></li>
+<li class="change"><span class="tag">New</span><p>8 widgets: Weather, Alerts, Fuel Prices, Live News, Number Coding, Market Radar, Earthquake and Flight Tracker.</p></li>
+<li class="change"><span class="tag">New</span><p>A dark design, built to be read at a glance.</p></li>
+<li class="change"><span class="tag">New</span><p>Loading placeholders and pull-to-refresh on all widgets.</p></li>
+<li class="change"><span class="tag">New</span><p>Widget Manager to turn widgets on and off.</p></li>
+<li class="change"><span class="tag">New</span><p>Sign in with an email code, Apple or Google.</p></li>
+<li class="change"><span class="tag">New</span><p>Guest mode for exploring without an account.</p></li>
+  </ul></div>
 </section>
-
-<!-- Footer -->
-<div class="footer">
-  <div class="footer-line"></div>
-  <p>PulseBoard by <a href="https://allelicmedia.com">Allelic Media</a>. Made in the Philippines.</p>
 </div>
-
+</main>
+<footer class="footer">
+<div class="wrap">
+  <div class="cols">
+    <div>
+      <a class="brand" href="./" aria-label="Daybrief: Today in PH, home"><svg viewBox="0 0 458 396" aria-hidden="true" focusable="false"><path class="mark" d="M260.369 15.3926L292.672 45.0762L275.822 132.603C286.367 135.103 296.395 138.918 305.719 143.864L353.833 73.8574L419.916 75.4951L419.996 139.321L378.855 167.001C424.924 182.974 458 226.753 458 278.258C458 342.768 406.113 395.159 341.796 395.973L340.275 395.983H256V396H131V395.997L93.4248 395.983L93.4092 396L71.3818 395.973L71.3252 375.034L71.3564 375.007L71.3818 355.48L135.641 312.243C130.25 302.307 126.184 291.563 123.678 280.24L45.5576 294.963L0 249.776L45.5576 202.384L126.103 217.563C129.414 206.702 134.186 196.468 140.192 187.084L69.207 139.323V74.6611H135.448L184.402 145.362C194.19 139.854 204.798 135.61 216.001 132.853L199.104 45.0762L244.773 0L260.369 15.3926ZM167.793 339.705L193.5 339.5L243.787 339.572L278.211 339.602H344.962C378.632 339.602 401.24 311.928 401.24 278.258C401.24 254.812 388.003 234.456 368.596 224.257C360.133 219.81 350.498 217.294 340.275 217.294H234.606L167.793 339.705Z"/></svg><span>Daybrief</span></a>
+      <p class="eyebrow">Today in PH</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="changelog.html">Changelog</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/privacy-policy.html">Privacy policy</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/terms-of-service.html">Terms of service</a></li>
+        <li><a href="https://dnyeldev.github.io/pulseboard-legal/delete-account.html">Delete your account</a></li>
+        <li><a href="https://instagram.com/pulseboardph" aria-label="Instagram, @pulseboardph">Instagram</a></li>
+        <li><a href="https://www.facebook.com/daybriefph" aria-label="Facebook, Daybrief page">Facebook</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="fine t-caption">
+    <p>Daybrief was called PulseBoard until December 2026. Same app, same account.</p>
+    <p>Daybrief is independent and not affiliated with any government agency.</p>
+    <p>&copy; 2026 Daybrief by Allelic Media. Made in the Philippines.</p>
+  </div>
+</div>
+</footer>
 </body>
 </html>
